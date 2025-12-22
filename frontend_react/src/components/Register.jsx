@@ -20,15 +20,12 @@ const handleRegistration = async (e)=>{
     
     try{
         const response = await axios.post('http://127.0.0.1:8000/api/v1/register/',userData)
-        console.log('Response Data===>',response.data)
-        console.log("Registration Successful!!!!!!!")
         setErros({});
         setSuccess(true);
     }
     catch(error){
         setErros(error.response.data)
-        console.log('Registration Errors',error)
-    }
+        }
     finally{
         setLoading(false);
     }

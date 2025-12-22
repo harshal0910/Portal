@@ -23,12 +23,11 @@ const Login = () => {
             const response = await axios.post('http://127.0.0.1:8000/api/v1/token/',userData);
             localStorage.setItem('accesstoken',response.data.access)
             localStorage.setItem('refreshtoken',response.data.refresh)
-            console.log('Login Sucessful')
             setIsLoggedIn(true)
-            navigate('/')
+            navigate('/dashboard')
         }catch(error){
             setError('Invalid credentials.')
-            console.error('Invalid Credentials');
+            
         }finally{
             setLoading(false)
         }
